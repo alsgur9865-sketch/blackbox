@@ -5,6 +5,11 @@
 BLACKBOX는 초보 투자자가 자신의 과거 매매를 복기하고
 반복되는 행동 실수를 발견하도록 돕는 투자 자기진단 서비스입니다.
 
+- **서비스 데모:** https://blackbox-mission7-final.vercel.app/
+- **소스 코드:** https://github.com/alsgur9865-sketch/blackbox
+- **기술 구성:** React + Vite, Express API, Supabase PostgreSQL / RLS
+
+
 Mission 8에서는 기존 분석 결과를 실제 개선 행동으로 연결하는
 **개인 투자 습관 개선 플랜** 기능을 추가했습니다.
 
@@ -129,6 +134,44 @@ FRONTEND_URL=http://localhost:5173
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_replace_me
 ```
+
+
+## Local development
+
+Node.js 22.x is required by the project.
+
+```powershell
+# Install dependencies and prepare local environment
+npm install
+copy .env.example .env
+```
+
+Run the API and frontend in separate terminals:
+
+```powershell
+# Terminal 1 — Express API
+npm run dev:api
+```
+
+```powershell
+# Terminal 2 — Vite frontend
+npm run dev
+```
+
+The frontend uses `VITE_API_URL` (default:
+`http://localhost:4000/api`). Configure the Supabase URL and publishable key
+in `.env` before testing authentication or persisted user data.
+
+### Build and verification
+
+```powershell
+npm run build
+```
+
+The repository currently defines a frontend build script but no dedicated
+`test` script. GitHub Actions therefore verifies the frontend build only; it
+does not claim automated backend integration coverage. With the API running,
+check `GET /api/health` before exercising authenticated flows.
 
 ## Mission 6 → 7 → 8
 
